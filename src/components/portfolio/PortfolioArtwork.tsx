@@ -9,6 +9,29 @@ interface PortfolioArtworkProps {
 }
 
 export function PortfolioArtwork({ item, expanded = false }: PortfolioArtworkProps) {
+  if (!item.placeholder) {
+    return (
+      <div
+        className={cn(
+          "project-art",
+          "project-art--real",
+          `project-art--real-${item.orientation}`,
+          expanded && "project-art--expanded",
+        )}
+      >
+        <img
+          className="project-art__image"
+          src={item.image.src}
+          alt={item.image.alt}
+          width={item.image.width}
+          height={item.image.height}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    );
+  }
+
   return (
     <div
       className={cn("project-art", `project-art--${item.art}`, expanded && "project-art--expanded")}

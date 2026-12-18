@@ -974,7 +974,7 @@
   border-radius: var(--radius-lg);
   background: var(--card);
 }
-.portfolio-card:nth-child(3n + 2) .project-art {
+.portfolio-card:nth-child(3n + 2) .project-art:not(.project-art--real) {
   aspect-ratio: 0.95;
 }
 .project-art::after {
@@ -1143,10 +1143,28 @@
 .project-art__video > div i:nth-child(4) {
   height: 50%;
 }
+.project-art--real {
+  background: var(--background-deep);
+}
+.project-art--real-landscape {
+  aspect-ratio: 1280 / 731;
+}
+.project-art--real-portrait {
+  aspect-ratio: 4 / 5;
+}
+.project-art__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 .project-art--expanded {
   height: min(65vh, 42rem);
   aspect-ratio: auto;
   border-radius: 0;
+}
+.project-art--expanded .project-art__image {
+  object-fit: contain;
 }
 .portfolio-modal__overlay {
   position: fixed;
@@ -1792,8 +1810,8 @@
   .portfolio-card:nth-child(n) {
     grid-column: span 6;
   }
-  .project-art,
-  .portfolio-card:nth-child(n) .project-art {
+  .project-art:not(.project-art--real),
+  .portfolio-card:nth-child(n) .project-art:not(.project-art--real) {
     aspect-ratio: 0.9;
   }
   .project-art__label {
@@ -1871,8 +1889,8 @@
   .portfolio-card:nth-child(n) {
     grid-column: auto;
   }
-  .project-art,
-  .portfolio-card:nth-child(n) .project-art {
+  .project-art:not(.project-art--real),
+  .portfolio-card:nth-child(n) .project-art:not(.project-art--real) {
     aspect-ratio: 1.05;
   }
   .portfolio-modal__content {

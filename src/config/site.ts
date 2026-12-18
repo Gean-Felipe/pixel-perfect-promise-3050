@@ -1,3 +1,7 @@
+import cacaPersonalizadosArtwork from "@/assets/portfolio-caca-personalizados.jpg.asset.json";
+import charllesTerapeutaArtwork from "@/assets/portfolio-charlles-terapeuta.jpg.asset.json";
+import gracaDoceConfeitariaArtwork from "@/assets/portfolio-graca-doce-confeitaria.jpg.asset.json";
+
 export const siteConfig = {
   name: "Império Digital",
   instagram: {
@@ -57,30 +61,95 @@ export const services = [
 
 export type PortfolioCategory = "Identidade visual" | "Posts" | "Banners" | "Vídeos";
 
-export interface PortfolioItem {
+interface PortfolioItemBase {
   id: number;
   category: PortfolioCategory;
   format: string;
+  title: string;
+}
+
+export interface RealPortfolioItem extends PortfolioItemBase {
+  placeholder: false;
+  orientation: "landscape" | "portrait";
+  image: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
+}
+
+export interface PlaceholderPortfolioItem extends PortfolioItemBase {
   placeholder: true;
   art: "identity" | "posts" | "banner" | "video";
 }
 
+export type PortfolioItem = RealPortfolioItem | PlaceholderPortfolioItem;
+
 export const portfolioItems: readonly PortfolioItem[] = [
   {
     id: 1,
-    category: "Identidade visual",
-    format: "Sistema de marca",
-    placeholder: true,
-    art: "identity",
+    category: "Banners",
+    format: "Banner de apresentação",
+    title: "Charlles Terapeuta Emocional",
+    placeholder: false,
+    orientation: "landscape",
+    image: {
+      src: charllesTerapeutaArtwork.url,
+      alt: "Banner de Charlles, terapeuta emocional, com fotografia profissional e contatos.",
+      width: 1280,
+      height: 731,
+    },
   },
-  { id: 2, category: "Posts", format: "Conteúdo para redes", placeholder: true, art: "posts" },
-  { id: 3, category: "Banners", format: "Peça publicitária", placeholder: true, art: "banner" },
-  { id: 4, category: "Vídeos", format: "Vídeo vertical", placeholder: true, art: "video" },
-  { id: 5, category: "Posts", format: "Série de conteúdo", placeholder: true, art: "posts" },
+  {
+    id: 2,
+    category: "Posts",
+    format: "Post institucional",
+    title: "Graça Doce Confeitaria",
+    placeholder: false,
+    orientation: "portrait",
+    image: {
+      src: gracaDoceConfeitariaArtwork.url,
+      alt: "Post da Graça Doce Confeitaria com bolo, doces, salgados e informações para encomendas.",
+      width: 1184,
+      height: 1360,
+    },
+  },
+  {
+    id: 3,
+    category: "Posts",
+    format: "Post de serviços",
+    title: "Caca Personalizados",
+    placeholder: false,
+    orientation: "portrait",
+    image: {
+      src: cacaPersonalizadosArtwork.url,
+      alt: "Post da Caca Personalizados com lista de impressões, xerox e serviços personalizados.",
+      width: 1170,
+      height: 2080,
+    },
+  },
+  {
+    id: 4,
+    category: "Vídeos",
+    format: "Vídeo vertical",
+    title: "Vídeo vertical",
+    placeholder: true,
+    art: "video",
+  },
+  {
+    id: 5,
+    category: "Posts",
+    format: "Série de conteúdo",
+    title: "Série de conteúdo",
+    placeholder: true,
+    art: "posts",
+  },
   {
     id: 6,
     category: "Identidade visual",
     format: "Aplicação de marca",
+    title: "Aplicação de marca",
     placeholder: true,
     art: "identity",
   },

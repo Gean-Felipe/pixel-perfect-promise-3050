@@ -8,4 +8,5 @@
 - [x] Revisar metadados, responsividade, acessibilidade e destinos comerciais.
 - [x] Validar no navegador, executar testes e corrigir problemas encontrados.
 - [ ] Substituir a assinatura provisória por uma versão limpa da logomarca quando PNG transparente ou SVG for enviado.
-- [ ] Substituir os espaços reservados por projetos e publicações reais quando forem enviados.
+- [x] Adicionar as artes reais de Charlles Terapeuta Emocional, Graça Doce Confeitaria e Caca Personalizados ao portfólio.
+- [ ] Substituir os três espaços reservados restantes e os placeholders do Instagram quando novos trabalhos e publicações forem enviados.

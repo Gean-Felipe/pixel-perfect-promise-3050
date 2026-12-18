@@ -44,7 +44,7 @@ export function Portfolio() {
               <em>FALAM POR SI.</em>
             </>
           }
-          description="Uma galeria preparada para apresentar os projetos reais da Império Digital com o destaque que eles merecem."
+          description="Uma seleção de projetos reais da Império Digital, ao lado de espaços preparados para os próximos trabalhos."
         />
         <div
           className="portfolio__filters"
@@ -74,13 +74,19 @@ export function Portfolio() {
               data-cursor="view"
               data-mask-reveal
               {...tiltProps}
-              aria-label={`Abrir espaço reservado para ${item.category}`}
+              aria-label={
+                item.placeholder
+                  ? `Abrir espaço reservado para ${item.category}`
+                  : `Abrir projeto ${item.title}`
+              }
             >
               <PortfolioArtwork item={item} />
               <span className="portfolio-card__info">
                 <span>
-                  <small>{item.category}</small>
-                  <strong>{item.format}</strong>
+                  <small>
+                    {item.category} · {item.placeholder ? "Demonstração" : "Projeto real"}
+                  </small>
+                  <strong>{item.title}</strong>
                 </span>
                 <ArrowUpRight aria-hidden="true" />
               </span>
@@ -88,8 +94,9 @@ export function Portfolio() {
           ))}
         </div>
         <p className="portfolio__notice" data-reveal>
-          Os espaços acima são demonstrações visuais de layout, não trabalhos entregues a clientes.
-          Novos projetos reais poderão substituí-los.
+          As artes identificadas como projetos reais foram fornecidas pela Império Digital. Os
+          demais espaços são demonstrações visuais de layout e poderão ser substituídos por novos
+          trabalhos.
         </p>
       </div>
 
@@ -104,12 +111,14 @@ export function Portfolio() {
                 </div>
                 <div className="portfolio-modal__details">
                   <div>
-                    <Dialog.Title>{selected.category}</Dialog.Title>
+                    <Dialog.Title>{selected.title}</Dialog.Title>
                     <Dialog.Description>
-                      Espaço reservado para um projeto real de {selected.format.toLowerCase()}.
+                      {selected.placeholder
+                        ? `Espaço reservado para um projeto real de ${selected.format.toLowerCase()}.`
+                        : selected.format}
                     </Dialog.Description>
                   </div>
-                  <span>DEMONSTRAÇÃO DE LAYOUT</span>
+                  <span>{selected.placeholder ? "DEMONSTRAÇÃO DE LAYOUT" : "PROJETO REAL"}</span>
                 </div>
               </>
             )}
