@@ -1,6 +1,6 @@
-import cacaPersonalizadosArtwork from "@/assets/portfolio-caca-personalizados.jpg.asset.json";
-import charllesTerapeutaArtwork from "@/assets/portfolio-charlles-terapeuta.jpg.asset.json";
-import gracaDoceConfeitariaArtwork from "@/assets/portfolio-graca-doce-confeitaria.jpg.asset.json";
+import cacaPersonalizadosArtwork from "@/assets/portfolio-caca-personalizados.jpg";
+import charllesTerapeutaArtwork from "@/assets/portfolio-charlles-terapeuta.jpg";
+import gracaDoceConfeitariaArtwork from "@/assets/portfolio-graca-doce-confeitaria.jpg";
 
 export const siteConfig = {
   name: "Império Digital",
@@ -95,7 +95,7 @@ export const portfolioItems: readonly PortfolioItem[] = [
     placeholder: false,
     orientation: "landscape",
     image: {
-      src: charllesTerapeutaArtwork.url,
+      src: charllesTerapeutaArtwork,
       alt: "Banner de Charlles, terapeuta emocional, com fotografia profissional e contatos.",
       width: 1280,
       height: 731,
@@ -109,7 +109,7 @@ export const portfolioItems: readonly PortfolioItem[] = [
     placeholder: false,
     orientation: "portrait",
     image: {
-      src: gracaDoceConfeitariaArtwork.url,
+      src: gracaDoceConfeitariaArtwork,
       alt: "Post da Graça Doce Confeitaria com bolo, doces, salgados e informações para encomendas.",
       width: 1184,
       height: 1360,
@@ -123,7 +123,7 @@ export const portfolioItems: readonly PortfolioItem[] = [
     placeholder: false,
     orientation: "portrait",
     image: {
-      src: cacaPersonalizadosArtwork.url,
+      src: cacaPersonalizadosArtwork,
       alt: "Post da Caca Personalizados com lista de impressões, xerox e serviços personalizados.",
       width: 1170,
       height: 2080,

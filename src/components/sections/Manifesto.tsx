@@ -1,4 +1,4 @@
-import brandWallAsset from "@/assets/imperio-brand-wall.jpeg.asset.json";
+import brandWallAsset from "@/assets/imperio-brand-wall.jpeg";
 import { SectionHeading } from "@/components/ui/section-heading";
 
 export function Manifesto() {
@@ -19,7 +19,7 @@ export function Manifesto() {
         <div className="manifesto__composition">
           <figure className="manifesto__visual" data-mask-reveal>
             <img
-              src={brandWallAsset.url}
+              src={brandWallAsset}
               alt="Identidade Império Digital em letras metálicas prateadas e elementos dourados"
               loading="lazy"
               width="1265"
