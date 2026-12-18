@@ -1709,7 +1709,7 @@
     font-family: var(--font-display);
     font-size: 1.35rem;
   }
-  .mobile-menu nav > a span {
+  .mobile-menu nav > a:not(.action-link) span {
     color: var(--primary);
     font-size: 0.6rem;
   }
@@ -1836,9 +1836,6 @@
 @media (max-width: 560px) {
   .section-heading h2 {
     font-size: clamp(2.55rem, 12vw, 4rem);
-  }
-  .section-heading h2 br {
-    display: none;
   }
   .hero__eyebrow {
     font-size: 0.55rem;

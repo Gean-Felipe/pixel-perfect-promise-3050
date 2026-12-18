@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+
+- The Império Digital institutional experience is a single anchored page: section components live in `src/components/sections`, reusable brand and motion primitives have their own component folders, and business content plus contact URLs stay centralized in `src/config/site.ts` so real assets and commercial details can be replaced without rewriting the layout.

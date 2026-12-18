@@ -1,6 +1,6 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowUpRight, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { PortfolioArtwork } from "@/components/portfolio/PortfolioArtwork";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -17,6 +17,19 @@ export function Portfolio() {
   const [selected, setSelected] = useState<PortfolioItem | null>(null);
   const visibleItems = filterPortfolio(filter);
   const tiltProps = useTiltInteraction();
+
+  useEffect(() => {
+    let cancelled = false;
+    const frame = window.requestAnimationFrame(() => {
+      void import("gsap/ScrollTrigger").then(({ ScrollTrigger }) => {
+        if (!cancelled) ScrollTrigger.refresh();
+      });
+    });
+    return () => {
+      cancelled = true;
+      window.cancelAnimationFrame(frame);
+    };
+  }, [filter]);
 
   return (
     <section id="portfolio" className="portfolio section-space">
